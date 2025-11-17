@@ -3,7 +3,11 @@ package com.example.firstapp.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDate;
+import java.time.Year;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -73,5 +77,54 @@ public class HomeController {
 
         model.addAttribute("lucky", lucky);
         return "lotto";
+    }
+
+    @GetMapping("/profile/{username}")
+    public String profile(@PathVariable String username, Model model) {
+        model.addAttribute("username", username);
+        return "profile";
+    }
+
+    @GetMapping("/cube/{number}")
+    public String cube(@PathVariable int number, Model model) {
+        int result = number * number * number;
+
+        model.addAttribute("number", number);
+        model.addAttribute("result", result);
+        return "cube";
+    }
+
+    @GetMapping("/number/{num}")
+    public String number(@PathVariable int num, Model model) {
+
+        // View에서 판단
+        model.addAttribute("num", num);
+        return "number";
+    }
+
+    @GetMapping("/age/{birthYear}")
+    public String age(@PathVariable int birthYear, Model model) {
+
+        int currentYear = Year.now().getValue();
+        int age = currentYear - birthYear;
+
+        model.addAttribute("age", age);
+        return "age";
+    }
+
+    @GetMapping("/ping")
+    public String ping(Model model) {
+        return "ping";
+    }
+
+    @GetMapping("/pong")
+    public String pong(
+            @RequestParam String title,
+            @RequestParam String content,
+            Model model) {
+
+        model.addAttribute("title", title);
+        model.addAttribute("content", content);
+        return "pong";
     }
 }
